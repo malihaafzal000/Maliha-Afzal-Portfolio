@@ -130,6 +130,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv,.fade,h1 .line>span,.art-par,.badge,.tile{opacity:1!important;transform:none!important;filter:none!important}.art-inner{scale:1!important}}
 </style>
+<link rel="stylesheet" href="./workflow-studio.css" />
+<script type="module" src="./workflow-studio.js"></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -137,7 +139,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3
 <header class="site-header">
   <a class="brand" href="#home" aria-label="Maliha Afzal home">MALIHA AFZAL <span>✳</span></a>
   <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav" aria-label="Main navigation"><a class="active" href="#home">HOME</a><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a><a class="nav-arrow" href="#work" aria-label="Explore work">↗</a></nav>
+  <nav class="nav" aria-label="Main navigation"><a class="active" href="#home">HOME</a><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#studio">STUDIO</a><a href="#skills">SKILLS</a><a href="#contact">CONTACT</a><a class="nav-arrow" href="#work" aria-label="Explore work">↗</a></nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -173,6 +175,77 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3
 <article class="project-card rv" style="--d:.15s"><div class="project-symbol">✳</div><p class="project-index">02 / BRAND & AUTOMATION</p><h3>Brand experiences<br>that work</h3><p>Creative direction, landing pages, CRM journeys, and automations designed to connect brand thinking with execution.</p><div class="tags"><span>GOHIGHLEVEL</span><span>DESIGN</span><span>CRM</span></div></article>
 <article class="project-card rv" style="--d:.3s"><div class="project-symbol">⌘</div><p class="project-index">03 / AI & PRODUCT</p><h3>Speech Analyzer<br>web application</h3><p>An AI-powered language-learning project featuring conversational practice and feedback on speech performance.</p><div class="tags"><span>AI</span><span>WEB APP</span><span>UX</span></div></article>
 </div><p class="confidential rv">Selected work is summarized at a high level to respect client confidentiality.</p></div></section>
+<section class="section workflow-studio" id="studio" aria-labelledby="studio-title">
+ <div class="section-kicker">LIVE DEMO</div>
+ <div class="section-main">
+  <h2 id="studio-title">Workflow <span>Studio.</span></h2>
+  <p class="studio-intro">Test what happens after a website inquiry comes in. Try an example, adjust the routing rules, and download a brief you can use to build the workflow in your CRM.</p>
+  <noscript><p>Enable JavaScript to run the Workflow Studio.</p></noscript>
+  <div class="studio-console" hidden>
+   <form class="studio-form" novalidate>
+    <div class="studio-card-heading">
+     <h3>Test inquiry</h3>
+     <label class="studio-example">Load an example
+      <select id="studio-example">
+       <option value="">Choose an example</option>
+       <option value="priority">Urgent website inquiry</option>
+       <option value="standard">Standard automation inquiry</option>
+       <option value="invalid">Missing contact email</option>
+       <option value="manual">Inquiry needs manual review</option>
+      </select>
+     </label>
+    </div>
+    <div class="studio-fields">
+     <label class="studio-wide">Contact email
+      <input id="studio-email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="hello@example.com">
+     </label>
+     <label>Service
+      <select name="service">
+       <option value="">Unsure</option>
+       <option value="website">Website design</option>
+       <option value="automation">CRM &amp; automation</option>
+       <option value="brand">Brand direction</option>
+      </select>
+     </label>
+     <label>Timeline
+      <select name="timeline">
+       <option value="standard">Flexible</option>
+       <option value="urgent">Within 7 days</option>
+      </select>
+     </label>
+    </div>
+    <details class="studio-rules">
+     <summary>Routing rules</summary>
+     <div class="studio-fields">
+      <label for="studio-web-owner">Website design queue</label>
+      <input id="studio-web-owner" name="websiteOwner" maxlength="48" value="Web projects">
+      <label for="studio-automation-owner">CRM &amp; automation queue</label>
+      <input id="studio-automation-owner" name="automationOwner" maxlength="48" value="Systems &amp; automation">
+      <label for="studio-brand-owner">Brand direction queue</label>
+      <input id="studio-brand-owner" name="brandOwner" maxlength="48" value="Creative direction">
+      <label for="studio-standard-hours">Standard follow-up (hours)</label>
+      <input id="studio-standard-hours" name="standardHours" type="number" min="1" max="168" step="1" value="24">
+      <label for="studio-urgent-hours">Urgent follow-up (hours)</label>
+      <input id="studio-urgent-hours" name="urgentHours" type="number" min="1" max="168" step="1" value="2">
+     </div>
+    </details>
+    <div class="studio-actions">
+     <button type="submit" class="studio-run">Run simulation</button>
+     <a class="studio-download" download="lead-routing-brief.md" hidden>Download brief</a>
+    </div>
+    <p class="studio-note">This runs in your browser. It sends no emails and makes no CRM changes. Use sample contact details.</p>
+   </form>
+   <div class="studio-output" aria-labelledby="studio-output-title">
+    <div class="studio-card-heading">
+     <h3 id="studio-output-title">Simulation trace</h3>
+     <span class="studio-status" data-state="ready">Ready</span>
+    </div>
+    <p class="studio-result" role="status">Run a test inquiry to see how each step handles it.</p>
+    <ol class="studio-trace" role="list"></ol>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="skills section" id="skills"><div class="section-kicker rv rv-l">03 / MY TOOLKIT</div><div class="section-main"><h2 class="rv">Design meets <span>logic.</span></h2><div class="skill-list"><div class="skill-group"><p class="grp rv">DESIGN & BRAND</p><div class="pills"><span class="rv">BRAND DEVELOPMENT</span><span class="rv">BRAND IDENTITY</span><span class="rv">GRAPHIC DESIGN</span><span class="rv">UI / UX DESIGN</span><span class="rv">CREATIVE DIRECTION</span><span class="rv">LANDING PAGES</span></div></div><div class="skill-group"><p class="grp rv">SYSTEMS & DEVELOPMENT</p><div class="pills"><span class="rv">SYSTEMS DEVELOPMENT</span><span class="rv">WEB DEVELOPMENT</span><span class="rv">HTML / CSS / JAVASCRIPT</span><span class="rv">NODE.JS</span><span class="rv">WIX VELO</span><span class="rv">API INTEGRATIONS</span></div></div><div class="skill-group"><p class="grp rv">AUTOMATION & ACCOUNTS</p><div class="pills"><span class="rv">GOHIGHLEVEL EXPERT</span><span class="rv">CRM AUTOMATION</span><span class="rv">WORKFLOW AUTOMATION</span><span class="rv">ACCOUNT MANAGEMENT</span><span class="rv">CLIENT RELATIONS</span><span class="rv">OPERATIONS SETUP</span></div></div></div></div></section>
 <section class="contact section" id="contact"><p class="section-kicker rv">04 / SAY HELLO</p><h2 class="rv">HAVE A VISION?<br><span>LET'S BUILD IT.</span></h2><a class="pill-cta rv" style="--d:.2s" href="mailto:paroafzal1345@gmail.com"><span>GET IN TOUCH</span><span class="cta-icon">↗</span></a></section>
 </main>
@@ -189,7 +262,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 $$('.rv').forEach(el=>io.observe(el));
 // header, progress, active link
 const hd=$('.site-header'),pg=$('.progress'),links=$$('.nav a[href^="#"]');
-const secs=['home','about','work','skills','contact'].map(id=>document.getElementById(id));
+const secs=['home','about','work','studio','skills','contact'].map(id=>document.getElementById(id));
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  hd.classList.toggle('stuck',y>40);pg.style.transform=`scaleX(${h?y/h:0})`;
  let cur='home';secs.forEach(s=>{if(s.offsetTop-innerHeight*.4<=y)cur=s.id});
